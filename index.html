@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Portfolio – Islam Ouelhadj – BTS SIO SISR | Infra & Réseaux</title>
+  <style>
+    :root {
+      --primary: #0b2e59;
+      --secondary: #0f5db8;
+      --accent: #eaf3ff;
+      --bg: #f4f7fb;
+      --text: #1e2f3e;
+      --white: #ffffff;
+      --border: #d7e3f4;
+      --shadow: 0 12px 28px rgba(11, 46, 89, 0.08);
+      --radius: 20px;
+      --radius-card: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; margin-bottom: 1rem; border-left: 5px solid var(--secondary); padding-left: 1rem; }
+    h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+
+    header {
+      background: linear-gradient(125deg, var(--primary) 0%, #1b4a7a 100%);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+
+    header h1 {
+      color: white;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      background: var(--secondary);
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .panel {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 2rem 2.2rem;
+      margin-bottom: 2rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .cv-grid, .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .card {
+      background: #fefefe;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 1.35rem;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .card h3 { margin-top: 0; margin-bottom: 0.8rem; }
+
+    .stage-hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stage-banner {
+      border-radius: 24px;
+      padding: 1.6rem;
+      color: white;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+
+    .stage-banner.mel { background: linear-gradient(135deg, #0a2b4e, #1c5bbf); }
+    .stage-banner.ichtus { background: linear-gradient(135deg, #13382b, #27966d); }
+
+    .stage-badge {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .stage-meta {
+      background: #f9fcff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.3rem;
+    }
+
+    .trame-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .trame-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.2rem;
+      transition: 0.1s linear;
+    }
+
+    /* réalisations intégrées */
+    .real-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .flip-wrapper, .pdf-wrapper, .tableau-wrapper {
+      background: #f8fafd;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    .iframe-title {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.2rem;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .responsive-iframe {
+      position: relative;
+      width: 100%;
+      height: 550px;
+      border: none;
+      background: #fff;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      background: #e9f0fa;
+      color: var(--primary);
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin: 0.2rem 0.3rem 0.2rem 0;
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 1.6rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    a { color: var(--secondary); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .stage-hero { grid-template-columns: 1fr; }
+      .panel { padding: 1.4rem; }
+      .responsive-iframe { height: 380px; }
+      h2 { font-size: 1.5rem; }
+      .container { padding: 0 1rem; }
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--secondary);
+      border-radius: 28px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .note-pdf {
+      padding: 0.6rem 1rem;
+      background: #fafcff;
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📡 Islam Ouelhadj</h1>
+  <p>Étudiant en BTS SIO option SISR – EPNAK Roubaix | Infrastructures & Cybersécurité</p>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#bts">BTS SIO</a>
+  <a href="#cv">CV</a>
+  <a href="#stage-mel">Stage MEL</a>
+  <a href="#stage-ichtus">Stage ICHTUS IT</a>
+  <a href="#realisations">Réalisations</a>
+  <a href="#veille">Veille</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+  <!-- ACCUEIL -->
+  <section class="panel" id="accueil">
+    <h2> Bienvenue</h2>
+    <p class="intro" style="font-size: 1.05rem;">Je m’appelle <strong>Islam Ouelhadj</strong>, passionné par les systèmes, les réseaux et la sécurité informatique. Actuellement en <strong>BTS SIO SISR</strong> à l’EPNAK Roubaix, je mets mes compétences techniques au service des organisations. Découvrez mon parcours, mes stages à la <strong>Métropole Européenne de Lille (MEL)</strong> et chez <strong>ICHTUS IT</strong>, ainsi que mes projets concrets en administration d’infrastructure.</p>
+  </section>
+
+  <!-- BTS SIO -->
+  <section class="panel" id="bts">
+    <h2>📘 BTS SIO – Option SISR</h2>
+    <p>Le BTS Services Informatiques aux Organisations forme des professionnels capables de gérer le système d’information des entreprises. L’option <strong>SISR (Solutions d’Infrastructure, Systèmes et Réseaux)</strong> se concentre sur l’administration, la sécurité et l’exploitation des réseaux et serveurs. Métiers visés : administrateur systèmes & réseaux, technicien support, responsable d’infrastructure.</p>
+    <div style="margin-top: 12px;">
+      <span class="tech-badge">🐧 Linux (Ubuntu/Debian)</span>
+      <span class="tech-badge">🪟 Windows Server</span>
+      <span class="tech-badge">🌐 Cisco (CCNA)</span>
+      <span class="tech-badge">🛡️ Cybersécurité</span>
+    </div>
+  </section>
+
+  <!-- CV -->
+  <section class="panel" id="cv">
+    <h2>📄 Curriculum Vitae</h2>
+    <div class="cv-grid">
+      <div class="card"><h3>👤 Coordonnées</h3><p><strong>Islam Ouelhadj</strong><br>28 rue du petit pont<br>59650 Villeneuve d'Ascq<br>📧 <a href="mailto:Islam.ouelhadj@laposte.net">Islam.ouelhadj@laposte.net</a><br>📞 07 81 46 88 19</p></div>
+      <div class="card"><h3>⚙️ Compétences techniques</h3><ul><li>Windows/Linux, Virtualisation (VMware, VirtualBox)</li><li>Routage, VLAN, HSRP, OSPF, NAT, Cisco Packet Tracer / GNS3</li><li>Active Directory, DNS, DHCP, GPO</li><li>Apache2, Samba, GLPI, Zabbix, Nextcloud</li><li>Scripting (Bash, Python), HTML/CSS, SQL</li></ul></div>
+      <div class="card"><h3>🎓 Formations</h3><p>BTS SIO SISR (EPNAK Roubaix) 2024–2026<br>Préparatoire BTS 2023–2024<br>Développeur web & web mobile 2021–2022<br>Remise à niveau 2020–2021<br>Brevet des collèges (CNED) 2015<br>CFG (INJA) 2014</p></div>
+      <div class="card"><h3>🏅 Certifications</h3><ul><li>CCNA 2 : Switching, Routing & Wireless Essentials</li><li>ANSI (CyberEduc) – Sensibilisation cybersécurité</li><li>PIX – Score 420 (Indépendant 2)</li></ul></div>
+    </div>
+  </section>
+
+  <!-- STAGE MEL -->
+  <section class="panel" id="stage-mel">
+    <div class="stage-hero">
+      <div class="stage-banner mel">
+        <span class="stage-badge">🏛️ Stage 1 – Collectivité</span>
+        <h2 style="color:white; margin-top:0;">MEL – Métropole Européenne de Lille</h2>
+        <p>📅 7 juillet au 8 août 2025</p>
+        <p>Découverte du SI d’une grande métropole : support utilisateurs, gestion de parc, ticketing et bonnes pratiques ITIL.</p>
+      </div>
+      <div class="stage-meta"><h3>Résumé contexte</h3><p><strong>Environnement :</strong> support, systèmes, GLPI, MECM/SCCM, ISI Vista, Kiamo. Immersion en DSI publique avec rigueur et continuité de service.</p></div>
+    </div>
+    <h3>🔍 Trame d’analyse – Stage MEL</h3>
+    <div class="trame-grid">
+      <div class="trame-box"><h3>1. Travail réalisé</h3><p>Installation postes, accompagnement utilisateurs, dépannage terrain et analyse de tickets.</p></div>
+      <div class="trame-box"><h3>2. Gestion du patrimoine</h3><p>Utilisation de MECM/SCCM et GLPI pour l’inventaire et le suivi matériel/logiciel.</p></div>
+      <div class="trame-box"><h3>3. Référentiels & normes</h3><p>Respect des procédures internes, traçabilité, et sécurité du SI inspirée d’ITIL.</p></div>
+      <div class="trame-box"><h3>4. Gestion des habilitations</h3><p>Contrôle des accès utilisateurs selon les rôles en collectivité.</p></div>
+      <div class="trame-box"><h3>5. Continuité de service</h3><p>Disponibilité des services, MCO et organisation des interventions.</p></div>
+      <div class="trame-box"><h3>6. Sauvegardes</h3><p>Identification des dispositifs de sauvegarde et restauration.</p></div>
+      <div class="trame-box"><h3>7. Règles d’utilisation</h3><p>Charte informatique et sensibilisation des agents.</p></div>
+      <div class="trame-box"><h3>8. Réponse aux incidents</h3><p>Traitement via ISI Vista / Kiamo avec priorisation.</p></div>
+      <div class="trame-box"><h3>9. Demandes de service</h3><p>Structuration des demandes et documentation technique.</p></div>
+      <div class="trame-box"><h3>10. Présence en ligne</h3><p>Services numériques institutionnels et portails citoyens.</p></div>
+      <div class="trame-box"><h3>11. Travail en mode projet</h3><p>Coordination entre équipes, rôles définis.</p></div>
+      <div class="trame-box"><h3>12. Déploiement & tests</h3><p>Préparation et validation des postes avant mise en service.</p></div>
+      <div class="trame-box"><h3>13. Développement pro</h3><p>Montée en compétences en support et organisation SI d’envergure.</p></div>
+    </div>
+  </section>
+
+  <!-- STAGE ICHTUS IT -->
+  <section class="panel" id="stage-ichtus">
+    <div class="stage-hero">
+      <div class="stage-banner ichtus">
+        <span class="stage-badge">💼 Stage 2 – Entreprise privée</span>
+        <h2 style="color:white; margin-top:0;">ICHTUS IT – Agence web & infra</h2>
+        <p>📅 2 février au 13 mars 2026</p>
+        <p>Administration Linux, supervision Zabbix, GLPI, durcissement serveur Ubuntu (hébergé OVH).</p>
+      </div>
+      <div class="stage-meta"><h3>Contexte technique</h3><p>Serveur Ubuntu 22.04, mise en place de Zabbix pour la supervision, GLPI pour la gestion du parc, sécurisation SSH, iptables / fail2ban.</p></div>
+    </div>
+    <h3>📌 Analyse approfondie – Stage ICHTUS IT</h3>
+    <div class="trame-grid">
+      <div class="trame-box"><h3>1. Réalisations</h3><p>Installation Zabbix, configuration GLPI, renforcement sécurité serveur OVH.</p></div>
+      <div class="trame-box"><h3>2. Gestion patrimoine</h3><p>Inventaire centralisé avec GLPI et suivi des équipements logiciels.</p></div>
+      <div class="trame-box"><h3>3. Normes & référentiels</h3><p>Bonnes pratiques Linux, durcissement, documentation rigoureuse.</p></div>
+      <div class="trame-box"><h3>4. Gestion habilitations</h3><p>Sécurisation SSH, droits sudo, gestion des comptes.</p></div>
+      <div class="trame-box"><h3>5. Continuité de service</h3><p>Supervision Zabbix → détection proactive des pannes.</p></div>
+      <div class="trame-box"><h3>6. Sauvegardes</h3><p>Réflexion sur backup BDD et fichiers critiques.</p></div>
+      <div class="trame-box"><h3>7. Règles d’utilisation</h3><p>Mises à jour régulières, réduction surface d’attaque.</p></div>
+      <div class="trame-box"><h3>8. Incidents & demandes</h3><p>GLPI pour centralisation, supervision pour alertes.</p></div>
+      <div class="trame-box"><h3>9. Traitement des demandes</h3><p>Suivi des interventions via outil dédié.</p></div>
+      <div class="trame-box"><h3>10. Présence en ligne</h3><p>Infrastructure critique pour les services web de l’agence.</p></div>
+      <div class="trame-box"><h3>11. Mode projet</h3><p>Organisation par phases : déploiement, test, documentation.</p></div>
+      <div class="trame-box"><h3>12. Déploiement & tests</h3><p>Tests de fonctionnement Zabbix, GLPI après installation.</p></div>
+      <div class="trame-box"><h3>13. Développement pro</h3><p>Autonomie renforcée, compétences Linux/supervision/sécurité.</p></div>
+    </div>
+  </section>
+
+  <!-- ========== RÉALISATIONS : FLIPBOOK, CAHIER DES CHARGES, TABLEAU DE SYNTHESE ========== -->
+  <section class="panel" id="realisations">
+    <h2>💻 Réalisations & documents d’épreuve E5-E6</h2>
+    <div class="real-block">
+      
+      <!-- 1. Flipbook intégré -->
+      <div class="flip-wrapper">
+        <div class="iframe-title">📖 Présentation Flipbook – Projets / Compétences</div>
+        <div class="responsive-iframe">
+          <iframe src="https://online.fliphtml5.com/xwtus/jwxs/" title="Flipbook portfolio réalisations" loading="lazy"></iframe>
+        </div>
+        <div class="note-pdf">
+          ⚡ Aperçu des réalisations en environnement réseau et développement.
+        </div>
+      </div>
+
+      <!-- 2. Cahier des charges (fichier local ./cahier_des_charges.pdf) -->
+      <div class="pdf-wrapper">
+        <div class="iframe-title">📄 Cahier des charges – Projet d’infrastructure réseau</div>
+        <div class="responsive-iframe">
+          <iframe src="./cahier_des_charges.pdf#toolbar=1" title="Cahier des charges réseau" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></iframe>
+          <div style="display:none; background:#f0f2f5; justify-content:center; align-items:center; height:100%; text-align:center; padding:2rem;">
+            📎 Aperçu non disponible, mais vous pouvez <a href="./cahier_des_charges.pdf" target="_blank">télécharger le cahier des charges (PDF)</a>.
+          </div>
+        </div>
+        <div class="note-pdf">
+          📑 Spécifications fonctionnelles du réseau d’entreprise : VLAN, routage dynamique OSPF, redondance HSRP, sécurité.
+        </div>
+      </div>
+
+      <!-- 3. Tableau de synthèse – Épreuve E4 (fichier local) -->
+      <div class="tableau-wrapper">
+        <div class="iframe-title">📊 Tableau de synthèse – Épreuve E5 (BTS SIO)</div>
+        <div class="responsive-iframe">
+          <iframe src="./8%20-%20BTS%20SIO%20-%20Annexe%208-1%20-%20Tableau%20de%20synth%C3%A8se%20-%20Epreuve%20E4%20-%20BTS%20SIO%202024.pdf#toolbar=1" title="Tableau de synthèse Epreuve E4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></iframe>
+          <div style="display:none; background:#f0f2f5; justify-content:center; align-items:center; height:100%; text-align:center; padding:2rem;">
+            📎 Le tableau de synthèse n’est pas visible directement, <a href="./8%20-%20BTS%20SIO%20-%20Annexe%208-1%20-%20Tableau%20de%20synth%C3%A8se%20-%20Epreuve%20E4%20-%20BTS%20SIO%202024.pdf" target="_blank">cliquez ici pour ouvrir le PDF</a>.
+          </div>
+        </div>
+        <div class="note-pdf">
+          🧾 Synthèse des compétences mises en œuvre lors des stages et projets : tableau normalisé pour l’épreuve E4 du BTS SIO.
+        </div>
+      </div>
+
+      <!-- Section complémentaire : contexte technique des réalisations (sans les lignes demandées de suppression) -->
+      <div class="card" style="background: #FFFFFF; margin-top: 0.5rem;">
+        <h3>🖧 Contexte technique & savoir-faire</h3>
+        <ul style="margin-bottom: 0;">
+          <li>✅ Architecture VLAN 10/20/30/99 + routage inter-VLAN & OSPF sur matériel Cisco (simulation GNS3)</li>
+          <li>✅ Redondance HSRP & configuration pare-feu Cisco ASA</li>
+          <li>✅ Mise en production GLPI (inventaire/tickets) & Zabbix (supervision) sur serveur Ubuntu hébergé OVH</li>
+          <li>✅ Administration Active Directory sous Windows Server 2019 (GPO, DHCP, DNS)</li>
+          <li>✅ Sécurisation d’un serveur Ubuntu : SSH hardening, Fail2ban, UFW, analyses de logs</li>
+        </ul>
+        <p style="margin-top: 10px;"><span class="tech-badge">GNS3 / Cisco</span> <span class="tech-badge">Ubuntu Server</span> <span class="tech-badge">Zabbix</span> <span class="tech-badge">GLPI</span> <span class="tech-badge">Active Directory</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Veille technologique -->
+  <section class="panel" id="veille">
+    <h2>🌐 Veille Technologique & Cybersécurité</h2>
+    <p>Je maintiens une veille active sur les vulnérabilités, les nouvelles menaces et les évolutions des infrastructures réseaux via plusieurs sources spécialisées :</p>
+    <div class="resources-grid">
+      <div class="card"><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">🛡️ CERT-FR (ANSSI)</a><br>Alertes et bulletins de sécurité</div>
+      <div class="card"><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">🇺🇸 CISA Advisories</a><br>Cyber threats & mitigations</div>
+      <div class="card"><a href="https://www.kaspersky.com/blog/" target="_blank" rel="noopener">📰 Kaspersky Blog</a><br>Actualités sécurité & APT</div>
+      <div class="card"><a href="https://thehackernews.com/" target="_blank" rel="noopener">📡 The Hacker News</a><br>Veille quotidienne brèves techniques</div>
+      <div class="card"><a href="https://www.zdnet.fr/actualites/securite/" target="_blank" rel="noopener">💻 ZDNet Sécurité</a><br>Analyses et cyber-réalités</div>
+    </div>
+    <p style="margin-top:1rem; font-size:0.9rem;"><strong>Méthodologie :</strong> agrégateur RSS Feedly, alertes Google Scholar, et participation à des communautés (LinkedIn, GitHub).</p>
+  </section>
+
+  <!-- Contact -->
+  <section class="panel" id="contact">
+    <h2>✉️ Contact & disponibilité</h2>
+    <div class="card" style="background:#fafdff;">
+      <p>📧 <strong>Email :</strong> <a href="mailto:Islam.ouelhadj@laposte.net">Islam.ouelhadj@laposte.net</a><br>
+      📱 <strong>Téléphone :</strong> 07 81 46 88 19<br>
+      📍 <strong>Localisation :</strong> Villeneuve d’Ascq (Métropole Lilloise)<br>
+      💼 Recherche alternance / opportunités en administration systèmes & réseaux – disponible pour échanger sur des projets innovants.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© 2026 – Islam Ouelhadj – BTS SIO SISR | Portfolio complet – Infrastructures, sécurité & réalisations techniques (documents E4 intégrés)</p>
+</footer>
+
+<!-- Script pour fallback iframe PDF / tableau -->
+<script>
+  (function() {
+    const iframes = document.querySelectorAll('.pdf-wrapper .responsive-iframe iframe, .tableau-wrapper .responsive-iframe iframe');
+    iframes.forEach(iframe => {
+      iframe.addEventListener('error', function() {
+        const parentContainer = this.parentNode;
+        const fallbackDiv = parentContainer.querySelector('div[style*="display:none"]');
+        if (fallbackDiv) {
+          this.style.display = 'none';
+          fallbackDiv.style.display = 'flex';
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
